@@ -1,0 +1,28 @@
+{% extends "base.html %"}
+
+{% block main %}
+    <h1>{{ poll.subject }}</h1>
+    <p>{{ poll.desc }}</p>
+    <ul>
+        {% for option in option_list %}
+        <li>{{ option.title }} <a href="{{ poll.id}}/">{{ option.vote }}</a></li>
+        {% endfor %}
+    </ul>
+{% endblock %}
+
+<!DOCTYPE html>
+<html lang="zh-hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>投票主題列表</title>
+</head>
+<body>
+    <h1>投票主題列表</h1>
+    <ul>
+        {% for poll in poll_list %}
+        <li>{{ poll.created }} {{ poll.subject }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

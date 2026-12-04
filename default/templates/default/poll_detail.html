@@ -1,0 +1,33 @@
+{% extends "base.html %"}
+
+{% block title &}查看主題{% endblock %}
+
+{% block main %}
+    <h1>{{ poll.subject }}</h1>
+    <p>{{ poll.desc }}</p>
+    <ul>
+        {% for option in option_list %}
+        <li>{{ option.title }} - {{ option.vote }} 票</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'pl' %}">回投票主題列表</a>
+{% endblock %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>{{ poll.subject }}</h1>
+    <p>{{ poll.desc }}</p>
+    <ul>
+        {% for option in option_list %}
+        <li>{{ option.title }} - {{ option.vote }} 票</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
