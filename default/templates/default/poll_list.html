@@ -10,6 +10,21 @@
     </ul>
 {% endblock %}
 
+{% block main %}
+    <h1>{{ 投票主題列表 }}</h1>
+    <a href="{% url 'pc' %}">新增投票主題</a>
+    <ul>
+        {% for poll in poll_list %}
+        <li>
+            {{ poll.created }} 
+            <a href="{% url 'pv" poll.id %}">{{ poll.subject }}</a>
+            <a href="{% url 'pe' poll.id %}">修改</a>
+            <a href="{% url 'pd' poll.id %}">刪除</a>
+        </li>
+        {% endfor %}
+    </ul>
+{% endblock %}
+
 <!DOCTYPE html>
 <html lang="zh-hant">
 <head>
