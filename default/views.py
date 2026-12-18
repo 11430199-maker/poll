@@ -55,8 +55,22 @@ class OptionCreate(CreateView):
     fields = ['title']
 
     def get_success_url(self):
-        return reverse_lazy('pv', kwargs={'pk': self.object.poll_id})
+        return reverse('pv', kwargs={'pk': self.object.poll_id})
     
     def get_vaild(self, form):
         form.instance.poll_id = self.kmargs['pk']
         return super().form_vaild(form)
+
+class OptionEdit(UpdateView):
+    model = Option
+    fields = ['title']
+    pk_url_kwarg = 'oid'
+
+    def get_success_url(self):
+        return reverse('pv', kwargs={'pk': self.object.poll_id})
+
+    class OptionDelete(DeleteView):
+        model = Option
+
+        def get_success_url(self):
+                return reverse('pv', kwargs={'pk': self.object.poll_id})

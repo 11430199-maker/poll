@@ -4,10 +4,17 @@
 
 {% block main %}
     <h1>{{ poll.subject }}</h1>
+    <a href="{% url 'pe' poll.id %}">修改</a>
+        <a href="{% url 'pd' poll.id %}">刪除</a>
+        <a href="{% url 'oc' poll.id %}">新增選項</a>
     <p>{{ poll.desc|linebreaksbr }}</p>
+
     <ul>
         {% for option in option_list %}
-        <li>{{ option.title }} - {{ option.vote }} 票</li>
+        <li>
+            <a href="{% url 'vote' option.id %}">{{ option.title }}</a> - {{ option.vote }} 票
+                <a href="{% url 'oe' poll.id option.id %}">修改</a>
+        </li>
         {% endfor %}
     </ul>
 
