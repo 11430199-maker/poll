@@ -20,4 +20,5 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("poll/", include('default.urls')),
+    path("", RedirectView.as_view(url=reverse_lazy('pl'))),
 ]
